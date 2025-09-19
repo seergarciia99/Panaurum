@@ -1,0 +1,1 @@
+Este es un proyecto creado durante el último mes del grado superior de Desarrollo de aplicaciones web, en el que utilizamos php + laravel y javascript + react y MySql para realizar las funcionalidades pedidas teniendo unicamente la base de datos.

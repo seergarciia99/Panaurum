@@ -1,0 +1,381 @@
+/* CLASIFICACION.CSS - ADAPTATIVA AL CONTENIDO */
+.clasificacion-container {
+  padding: 140px 20px 60px;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1A252F, #2C3E50);
+  display: flex;
+  justify-content: center;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.2);
+}
+
+/* Layout principal adaptable */
+.layout-container {
+  display: flex;
+  width: 100%;
+  max-width: 1600px;
+  gap: 40px;
+  align-items: flex-start; /* Cambiado de center a flex-start */
+  justify-content: center;
+  transition: all 0.5s ease;
+  position: relative;
+  min-height: calc(100vh - 200px); /* Cambiado de height a min-height */
+  height: auto; /* Permite crecimiento según contenido */
+}
+
+/* Rueda de categorías */
+.category-wheel {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 3px solid #FFD700;
+  box-shadow: 0 0 30px rgba(255,215,0,0.2);
+  margin: 0 0 0 -50px;
+  transition: all 0.5s ease;
+  flex-shrink: 0;
+  transform-origin: center;
+  position: sticky; /* Mantiene la rueda visible */
+  top: 20px; /* Espacio desde el tope */
+}
+
+.wheel-items {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.wheel-item {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  transform-origin: center center;
+  background: rgba(44, 62, 80, 0.9);
+  border: 2px solid #FFD700;
+}
+
+.wheel-item:hover {
+  transform: scale(1.15) !important;
+  box-shadow: 0 0 15px rgba(255,215,0,0.4);
+}
+
+.wheel-item.selected {
+  background: #FFD700;
+  transform: scale(1.2) !important;
+  z-index: 10;
+}
+
+.wheel-item-content {
+  color: #FFD700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.wheel-item.selected .wheel-item-content {
+  color: #2C3E50;
+}
+
+/* Centro de la rueda */
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  background: rgba(44, 62, 80, 0.95);
+  border: 2px solid #FFD700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(255,215,0,0.3);
+  z-index: 10;
+}
+
+.category-name {
+  color: #FFD700;
+  font-size: 1.4rem;
+  padding: 15px;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Sección de resultados adaptada */
+.results-section {
+  flex: 1;
+  max-width: calc(100% - 500px);
+  display: flex;
+  flex-direction: column;
+  height: auto; /* Permite crecimiento según contenido */
+  min-height: 600px; /* Altura mínima para estética */
+}
+
+/* Tabla adaptativa */
+.styled-table-container {
+  background: rgba(44, 62, 80, 0.95) !important;
+  border: 2px solid #FFD700 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-height: none !important; /* Elimina restricción de altura máxima */
+  height: auto !important; /* Permite el crecimiento natural */
+}
+
+.MuiTableContainer-root {
+  display: flex;
+  flex-direction: column;
+  height: auto !important; /* Asegura que la tabla crece según su contenido */
+}
+
+.MuiTableHead-root {
+  background: linear-gradient(145deg, #2C3E50, #34495E) !important;
+}
+
+.MuiTableHead-root .MuiTableCell-root {
+  color: #FFD700 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  font-size: 0.95rem !important;
+  border-bottom: 2px solid #FFD700 !important;
+}
+
+.MuiTableRow-root {
+  transition: all 0.2s ease-in-out !important;
+  height: 55px !important;
+}
+
+.MuiTableRow-root:nth-of-type(odd) {
+  background: rgba(255, 215, 0, 0.03);
+}
+
+.MuiTableRow-root:nth-of-type(even) {
+  background: rgba(255, 215, 0, 0.06);
+}
+
+.MuiTableRow-root:hover {
+  background: rgba(255, 215, 0, 0.1) !important;
+}
+
+.MuiTableCell-root {
+  color: #ECF0F1 !important;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.15) !important;
+  padding: 8px 16px !important;
+  font-size: 0.95rem !important;
+}
+
+/* Estilos de medallas */
+.getMedalStyle[data-position="1"] {
+  background: linear-gradient(145deg, #FFD700, #D4AF37);
+  color: #2C3E50 !important;
+}
+
+.getMedalStyle[data-position="2"] {
+  background: linear-gradient(145deg, #C0C0C0, #A0A0A0);
+  color: #2C3E50 !important;
+}
+
+.getMedalStyle[data-position="3"] {
+  background: linear-gradient(145deg, #CD7F32, #B87333);
+  color: #2C3E50 !important;
+}
+
+.penalty-cell {
+  background: rgba(255, 99, 71, 0.15) !important;
+  color: #FF6347 !important;
+  position: relative;
+}
+
+.penalty-cell::after {
+  content: '⚠️';
+  position: absolute;
+  right: 8px;
+  opacity: 0.6;
+}
+
+/* Paginación mejorada y siempre visible */
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+  background: #2C3E50;
+  border-top: 2px solid #FFD700;
+  margin-top: auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.page-indicator {
+  color: #FFD700;
+  font-weight: 500;
+  margin: 0 25px;
+  font-size: 0.95rem;
+}
+
+/* Responsive Design Mejorado */
+@media (max-width: 1600px) {
+  .layout-container {
+    min-height: calc(100vh - 160px);
+  }
+  
+  .results-section {
+    max-width: calc(100% - 460px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .layout-container {
+    min-height: calc(100vh - 160px);
+    align-items: flex-start;
+    padding-bottom: 40px;
+  }
+  
+  .category-wheel {
+    width: 450px;
+    height: 450px;
+    position: sticky;
+    top: 20px;
+  }
+  
+  .wheel-center {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 992px) {
+  .layout-container {
+    flex-direction: column;
+    padding: 40px 0;
+    align-items: center;
+  }
+  
+  .category-wheel {
+    width: 400px;
+    height: 400px;
+    margin: 0 auto 30px;
+    position: relative;
+    top: 0;
+  }
+  
+  .results-section {
+    max-width: 100%;
+    padding: 0 20px;
+  }
+  
+  .wheel-center {
+    width: 130px;
+    height: 130px;
+  }
+  
+  .wheel-item {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .clasificacion-container {
+    padding: 120px 15px 40px;
+  }
+  
+  .pagination-controls {
+    padding: 15px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .page-indicator {
+    margin: 10px 0;
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .category-wheel {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .wheel-item {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .wheel-center {
+    width: 110px;
+    height: 110px;
+  }
+  
+  .category-name {
+    font-size: 1rem;
+    padding: 10px;
+  }
+  
+  .MuiTableCell-root {
+    padding: 6px 12px !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Añade esta animación de pulso al final de tu archivo Clasificacion.css */
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+/* Estilos para el estado vacío */
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 30px;
+  text-align: center;
+  height: 300px;
+  background: rgba(44, 62, 80, 0.4);
+  border-radius: 12px;
+}
+
+.empty-state-icon {
+  font-size: 70px;
+  color: rgba(255, 215, 0, 0.5);
+  margin-bottom: 20px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.empty-state-title {
+  color: #FFD700;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.empty-state-message {
+  color: #ECF0F1;
+  max-width: 450px;
+  line-height: 1.6;
+  font-size: 1rem;
+}

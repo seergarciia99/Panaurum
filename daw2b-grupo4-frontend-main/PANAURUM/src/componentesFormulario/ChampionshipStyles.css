@@ -1,0 +1,219 @@
+/* ChampionshipStyles.css */
+/* Color Variables */
+:root {
+  --bg-dark: #1A252F;
+  --bg-secondary: #2C3E50;
+  --gold-primary: #FFD700;
+  --gold-secondary: #D4AF37;
+  --text-light: #ECF0F1;
+  --text-dark: #2C3E50;
+  --error-red: #FF4444;
+}
+
+/* Global Styles for Championship Container */
+.championship-container {
+  background: linear-gradient(145deg, var(--bg-dark), var(--bg-secondary));
+  color: var(--text-light);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* Typography */
+.championship-title {
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: var(--gold-primary);
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+  padding-bottom: 0.75rem;
+  max-width: 900px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Panels and Cards */
+.form-panel {
+  background: rgba(44, 62, 80, 0.7);
+  border-radius: 12px;
+  border: 2px solid var(--gold-primary);
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+}
+
+.gold-card {
+  background: rgba(44, 62, 80, 0.9);
+  border: 2px solid var(--gold-primary);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.gold-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(255, 215, 0, 0.2);
+}
+
+/* Buttons */
+.gold-button {
+  background-color: var(--bg-secondary) !important;
+  color: var(--gold-primary) !important;
+  border: 2px solid var(--gold-primary) !important;
+  transition: all 0.3s ease !important;
+  text-transform: none !important;
+  font-weight: bold !important;
+  border-radius: 8px !important;
+}
+
+.gold-button:hover {
+  background-color: var(--gold-primary) !important;
+  color: var(--text-dark) !important;
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* MUI Component Overrides */
+.championship-container * {
+  color: var(--text-light) !important;
+}
+
+.championship-container .MuiPaper-root {
+  background-color: rgba(44, 62, 80, 0.9) !important;
+  color: var(--text-light) !important;
+}
+
+.championship-container .MuiTypography-root {
+  color: var(--text-light) !important;
+}
+
+/* Input Styles */
+.championship-container .MuiInputBase-root,
+.championship-container .MuiOutlinedInput-root,
+.championship-container .MuiFilledInput-root,
+.championship-container .MuiInput-root {
+  background-color: rgba(26, 37, 47, 0.7) !important;
+  color: var(--text-light) !important;
+}
+
+.championship-container .MuiInputBase-input,
+.championship-container .MuiOutlinedInput-input,
+.championship-container .MuiFilledInput-input,
+.championship-container .MuiInput-input {
+  color: var(--text-light) !important;
+}
+
+.championship-container .MuiInputLabel-root {
+  color: var(--gold-primary) !important;
+}
+
+.championship-container .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary) !important;
+}
+
+/* Stepper Styles */
+.gold-stepper .MuiStepLabel-label {
+  color: var(--text-light);
+}
+
+.gold-stepper .MuiStepLabel-label.Mui-active {
+  color: var(--gold-primary);
+}
+
+.gold-stepper .MuiStepLabel-label.Mui-completed {
+  color: var(--gold-secondary);
+}
+
+.gold-stepper .MuiStepIcon-root {
+  color: var(--bg-secondary);
+}
+
+.gold-stepper .MuiStepIcon-root.Mui-active {
+  color: var(--gold-primary);
+}
+
+.gold-stepper .MuiStepIcon-root.Mui-completed {
+  color: var(--gold-secondary);
+}
+
+.gold-stepper .MuiStepConnector-line {
+  border-color: var(--gold-primary);
+}
+
+/* Table Styles */
+.gold-table {
+  background-color: rgba(44, 62, 80, 0.7);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--gold-primary);
+}
+
+.gold-table .MuiTableHead-root {
+  background-color: rgba(26, 37, 47, 0.9);
+}
+
+.gold-table .MuiTableCell-head {
+  color: var(--gold-primary);
+  font-weight: bold;
+  border-bottom: 2px solid var(--gold-primary);
+}
+
+.gold-table .MuiTableCell-body {
+  color: var(--text-light);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.gold-table .MuiTableRow-root:hover {
+  background-color: rgba(255, 215, 0, 0.1);
+}
+
+/* Backdrop and Spinner */
+.gold-backdrop {
+  color: var(--gold-primary);
+  backdrop-filter: blur(5px);
+}
+
+/* Select Styles */
+.gold-select .MuiSelect-select {
+  color: var(--text-light);
+}
+
+.gold-select .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary);
+}
+
+.gold-select:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary);
+}
+
+.gold-select.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary);
+}
+
+/* Alert Styles */
+.gold-alert {
+  background-color: rgba(255, 215, 0, 0.2);
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .championship-title {
+    font-size: 1.5rem;
+  }
+  
+  .form-panel {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .championship-title {
+    font-size: 1.2rem;
+  }
+  
+  .form-panel {
+    padding: 10px;
+  }
+}

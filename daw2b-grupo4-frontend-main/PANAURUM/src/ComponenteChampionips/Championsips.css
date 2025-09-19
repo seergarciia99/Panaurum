@@ -1,0 +1,278 @@
+.mis-campeonatos-container {
+  padding: 100px 20px 50px;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1A252F, #2C3E50);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de partículas doradas de fondo */
+.background-effect {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, 
+    rgba(255, 215, 0, 0.1) 0%, 
+    transparent 70%);
+}
+
+.page-title {
+  color: #FFD700;
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  position: relative;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+  font-family: 'Arial Black', sans-serif;
+  letter-spacing: 2px;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FFD700, transparent);
+}
+
+.campeonatos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 35px;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.campeonato-card {
+  background: rgba(44, 62, 80, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  border: 2px solid transparent;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.campeonato-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #FFD700, transparent 40%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.campeonato-card:hover {
+  transform: translateY(-8px) rotate(1deg);
+  box-shadow: 0 15px 40px rgba(255, 215, 0, 0.25);
+  border-color: #FFD700;
+}
+
+.campeonato-card:hover::before {
+  opacity: 0.3;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.campeonato-card h2 {
+  color: #FFD700;
+  margin: 0;
+  font-size: 1.6rem;
+  position: relative;
+  padding-bottom: 10px;
+  flex-grow: 1;
+}
+
+.campeonato-card h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: #FFD700;
+}
+
+.estado-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-left: 15px;
+}
+
+.estado-activo {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4CAF50;
+  border: 1px solid #4CAF50;
+}
+
+.estado-inactivo {
+  background: rgba(244, 67, 54, 0.2);
+  color: #F44336;
+  border: 1px solid #F44336;
+}
+
+.button-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #FFD700, #D4AF37);
+  color: #2C3E50;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #6c757d, #5a6268);
+  color: white;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: white;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+/* Efecto de carga suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.campeonato-card {
+  animation: fadeIn 0.6s ease forwards;
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2.2rem;
+  }
+  
+  .campeonatos-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 0 15px;
+  }
+  
+  .campeonato-card {
+    padding: 20px;
+  }
+}
+
+/* Efecto de brillo al hacer hover */
+.campeonato-card:hover .btn {
+  filter: brightness(1.1);
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: #ecf0f1;
+  opacity: 0.8;
+}
+
+.empty-state i {
+  font-size: 4rem;
+  color: #FFD700;
+  margin-bottom: 20px;
+}
+
+/* SweetAlert2 Personalizado */
+.custom-swal-popup {
+  border: 2px solid #FFD700 !important;
+  border-radius: 15px !important;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.3) !important;
+}
+
+.gold-title {
+  color: #FFD700 !important;
+  font-family: 'Arial Black', sans-serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(255, 215, 0, 0.3) !important;
+}
+
+.swal2-success-line-tip,
+.swal2-success-line-long {
+  background-color: #FFD700 !important;
+}
+
+.swal2-icon.swal2-error {
+  border-color: #FFD700 !important;
+}
+
+.swal2-x-mark-line-left,
+.swal2-x-mark-line-right {
+  background-color: #FFD700 !important;
+}
+
+.swal2-icon-animate {
+  animation: pulseGold 1s infinite;
+}
+
+@keyframes pulseGold {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
